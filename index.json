@@ -13,7 +13,7 @@
         "action": { "do": "toggle", "target": "secret" } }
     ]},
     { "type": "text", "id": "secret", "text": "You found the secret!", "color": "#FDD663" },
-    { "type": "link", "text": "Back to the directory", "to": "about:home" }
+    { "type": "link", "text": "Back to the directory", "to": "about:home" },
     { "type": "input", "id": "nameBox", "placeholder": "Your name", "maxLength": 30,
       "onenter": { "do": "settext", "target": "greeting", "from": "nameBox", "prefix": "Hello, ", "suffix": "!" } },
     { "type": "button", "text": "Greet me",
