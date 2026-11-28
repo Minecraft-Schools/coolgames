@@ -1,0 +1,17 @@
+{
+  "title": "Cool Games",
+  "background": "#101820",
+  "textColor": "#FFFFFF",
+  "body": [
+    { "type": "heading", "text": "Cool Games", "level": 1, "align": "center" },
+    { "type": "text", "text": "The best games on the internet." },
+    { "type": "divider" },
+    { "type": "box", "layout": "horizontal", "gap": 10, "children": [
+      { "type": "button", "text": "About us", "action": { "do": "navigate", "to": "/about" } },
+      { "type": "button", "text": "Secret", "color": "#E8710A",
+        "action": { "do": "toggle", "target": "secret" } }
+    ]},
+    { "type": "text", "id": "secret", "text": "You found the secret!", "color": "#FDD663" },
+    { "type": "link", "text": "Back to the directory", "to": "about:home" }
+  ]
+}
