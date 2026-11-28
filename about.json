@@ -1,0 +1,7 @@
+{
+  "title": "About",
+  "body": [
+    { "type": "heading", "text": "About Cool Games", "level": 2 },
+    { "type": "link", "text": "Home", "to": "/" }
+  ]
+}
