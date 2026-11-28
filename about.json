@@ -3,6 +3,23 @@
   "favicon": "🔎",
   "body": [
     { "type": "heading", "text": "About Cool Games", "level": 2 },
-    { "type": "link", "text": "Home", "to": "/" }
+    { "type": "link", "text": "Home", "to": "/" },
+    { "type": "dropdown", "id": "difficulty", "options": ["Easy", "Normal", "Hard"], "selected": 2,
+      "onchange": { "do": "settext", "target": "info", "from": "difficulty", "prefix": "Difficulty: " } },
+    { "type": "slider", "id": "volume", "min": 0, "max": 100, "step": 5, "value": 50,
+      "onchange": { "do": "settext", "target": "info", "from": "volume", "prefix": "Volume: ", "suffix": "%" } },
+    { "type": "checkbox", "id": "sound", "text": "Sound effects", "checked": true, "onText": "on", "offText": "off",
+      "onchange": { "do": "settext", "target": "info", "from": "sound", "prefix": "Sound is " } },
+    { "type": "text", "id": "info", "text": "Change something above" },
+    { "type": "accordion", "title": "Tips", "children": [ { "type": "text", "text": "Hidden until you click the title." } ] },
+    { "type": "tabs", "tabs": [
+      { "title": "Info", "children": [ { "type": "text", "text": "First tab" } ] },
+      { "title": "Rules", "children": [ { "type": "list", "items": ["Be kind", "Have fun"] } ] }
+    ] },
+    { "type": "input", "id": "nameBox", "placeholder": "Your name", "maxLength": 30,
+      "onenter": { "do": "settext", "target": "greeting", "from": "nameBox", "prefix": "Hello, ", "suffix": "!" } },
+    { "type": "button", "text": "Greet me",
+      "action": { "do": "settext", "target": "greeting", "from": "nameBox", "prefix": "Hello, ", "suffix": "!" } },
+    { "type": "text", "id": "greeting", "text": "" }
   ]
 }
