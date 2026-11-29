@@ -1,0 +1,218 @@
+{
+  "title": "ORBITAL — Mission Control",
+  "favicon": "🪐",
+  "background": "#080D1B",
+  "textColor": "#E7EEFF",
+  "vars": {
+    "destination": "Europa",
+    "crewReady": false,
+    "launches": 0
+  },
+  "body": [
+    {
+      "type": "box",
+      "layout": "horizontal",
+      "gap": 12,
+      "children": [
+        {
+          "type": "text",
+          "text": "ORBITAL",
+          "color": "#76E4F7"
+        },
+        {
+          "type": "text",
+          "text": "MISSION CONTROL  /  DEEP SPACE",
+          "color": "#8795B5"
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "heading",
+      "text": "The next frontier is {destination}.",
+      "level": 1,
+      "color": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "text": "Choose a destination, review the mission, and get the crew ready for departure."
+    },
+    {
+      "type": "spacer",
+      "height": 12
+    },
+    {
+      "type": "box",
+      "layout": "horizontal",
+      "gap": 10,
+      "children": [
+        {
+          "type": "button",
+          "text": "Set course for Europa",
+          "color": "#3659D9",
+          "action": {
+            "do": "set",
+            "var": "destination",
+            "value": "Europa"
+          }
+        },
+        {
+          "type": "button",
+          "text": "Set course for Mars",
+          "color": "#A94F3B",
+          "action": {
+            "do": "set",
+            "var": "destination",
+            "value": "Mars"
+          }
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "tabs",
+      "selected": 1,
+      "tabs": [
+        {
+          "title": "Mission",
+          "children": [
+            {
+              "type": "heading",
+              "text": "MISSION BRIEFING",
+              "level": 2,
+              "color": "#76E4F7"
+            },
+            {
+              "type": "text",
+              "text": "Destination: {destination}"
+            },
+            {
+              "type": "quote",
+              "text": "Somewhere, something incredible is waiting to be known.",
+              "author": "Carl Sagan",
+              "color": "#C2A8FF"
+            },
+            {
+              "type": "accordion",
+              "title": "Read the mission objectives",
+              "children": [
+                {
+                  "type": "list",
+                  "ordered": true,
+                  "items": [
+                    "Confirm the destination and flight plan.",
+                    "Check that the crew is ready.",
+                    "Launch when the team gives the all-clear."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Crew",
+          "children": [
+            {
+              "type": "heading",
+              "text": "CREW STATUS",
+              "level": 2,
+              "color": "#76E4F7"
+            },
+            {
+              "type": "checkbox",
+              "id": "crewToggle",
+              "text": "Crew is ready for launch",
+              "checked": false,
+              "onText": "Ready",
+              "offText": "Not ready",
+              "onchange": {
+                "do": "set",
+                "var": "crewReady",
+                "from": "crewToggle"
+              }
+            },
+            {
+              "type": "text",
+              "text": "Crew status: {crewReady}"
+            },
+            {
+              "type": "text",
+              "text": "Launch is authorized.",
+              "color": "#76E4A8",
+              "showIf": {
+                "var": "crewReady",
+                "op": "==",
+                "value": true
+              }
+            }
+          ]
+        },
+        {
+          "title": "Flight log",
+          "children": [
+            {
+              "type": "heading",
+              "text": "FLIGHT LOG",
+              "level": 2,
+              "color": "#76E4F7"
+            },
+            {
+              "type": "text",
+              "text": "Launches recorded: {launches}"
+            },
+            {
+              "type": "button",
+              "text": "Record a launch",
+              "color": "#188C72",
+              "action": {
+                "do": "if",
+                "if": {
+                  "var": "crewReady",
+                  "op": "==",
+                  "value": true
+                },
+                "then": [
+                  {
+                    "do": "add",
+                    "var": "launches",
+                    "by": 1
+                  }
+                ],
+                "else": [
+                  {
+                    "do": "set",
+                    "var": "destination",
+                    "value": "Crew not ready"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "text",
+              "text": "Mission recorded. Safe travels!",
+              "color": "#76E4A8",
+              "showIf": {
+                "var": "launches",
+                "op": ">",
+                "value": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "text",
+      "text": "SIGNAL STABLE  ·  ORBITAL NETWORK",
+      "color": "#8795B5",
+      "align": "center"
+    }
+  ]
+}
