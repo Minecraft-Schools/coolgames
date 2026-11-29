@@ -5,7 +5,7 @@
   "textColor": "#E7EEFF",
   "vars": {
     "destination": "Europa",
-    "crewReady": false,
+    "crewReady": "Not ready",
     "launches": 0
   },
   "body": [
@@ -21,7 +21,7 @@
         },
         {
           "type": "text",
-          "text": "MISSION CONTROL  /  DEEP SPACE",
+          "text": "MISSION CONTROL / DEEP SPACE",
           "color": "#8795B5"
         }
       ]
@@ -146,7 +146,7 @@
               "showIf": {
                 "var": "crewReady",
                 "op": "==",
-                "value": true
+                "value": "Ready"
               }
             }
           ]
@@ -173,20 +173,13 @@
                 "if": {
                   "var": "crewReady",
                   "op": "==",
-                  "value": true
+                  "value": "Ready"
                 },
                 "then": [
                   {
                     "do": "add",
                     "var": "launches",
                     "by": 1
-                  }
-                ],
-                "else": [
-                  {
-                    "do": "set",
-                    "var": "destination",
-                    "value": "Crew not ready"
                   }
                 ]
               }
@@ -210,7 +203,7 @@
     },
     {
       "type": "text",
-      "text": "SIGNAL STABLE  ·  ORBITAL NETWORK",
+      "text": "SIGNAL STABLE · ORBITAL NETWORK",
       "color": "#8795B5",
       "align": "center"
     }
