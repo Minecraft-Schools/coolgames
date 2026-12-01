@@ -1,0 +1,215 @@
+{
+  "title": "Crystal Cavern",
+  "favicon": "💎",
+  "description": "Dig for crystals before time or lives run out.",
+  "keywords": ["game", "crystals", "cavern", "arcade"],
+  "states": ["menu", "playing", "won", "lost"],
+  "startState": "menu",
+  "vars": {
+    "gems": 0,
+    "lives": 3,
+    "roll": 1,
+    "submitted": false
+  },
+  "boards": {
+    "main": {
+      "sort": "high"
+    }
+  },
+  "body": [
+    {
+      "type": "heading",
+      "text": "💎 Crystal Cavern",
+      "level": 1,
+      "align": "center"
+    },
+    {
+      "type": "text",
+      "text": "Find 8 crystals before the timer runs out—or you lose all 3 lives.",
+      "align": "center",
+      "onlyIn": ["menu"]
+    },
+    {
+      "type": "button",
+      "text": "Start a new run",
+      "onlyIn": ["menu", "won", "lost"],
+      "action": {
+        "do": "run",
+        "actions": [
+          { "do": "set", "var": "gems", "value": 0 },
+          { "do": "set", "var": "lives", "value": 3 },
+          { "do": "set", "var": "submitted", "value": false },
+          { "do": "goto", "state": "playing" },
+          { "do": "timer", "id": "clock", "action": "reset" },
+          { "do": "timer", "id": "clock", "action": "start" }
+        ]
+      }
+    },
+    {
+      "type": "countdown",
+      "id": "clock",
+      "seconds": 45,
+      "label": "Time",
+      "format": "seconds",
+      "autostart": false,
+      "onzero": {
+        "do": "goto",
+        "state": "lost"
+      },
+      "onlyIn": ["playing"]
+    },
+    {
+      "type": "text",
+      "text": "💎 Crystals: {gems}   ❤️ Lives: {lives}",
+      "align": "center",
+      "onlyIn": ["playing"]
+    },
+    {
+      "type": "button",
+      "text": "Dig for crystals!",
+      "onlyIn": ["playing"],
+      "action": {
+        "do": "run",
+        "actions": [
+          {
+            "do": "random",
+            "var": "roll",
+            "min": 1,
+            "max": 6
+          },
+          {
+            "do": "if",
+            "if": {
+              "var": "roll",
+              "op": ">=",
+              "value": 5
+            },
+            "then": [
+              { "do": "add", "var": "gems", "by": 2 },
+              {
+                "do": "notify",
+                "style": "success",
+                "text": "Rich vein! You found 2 crystals."
+              },
+              {
+                "do": "effect",
+                "target": "gemCount",
+                "effect": "pulse"
+              }
+            ],
+            "else": [
+              {
+                "do": "if",
+                "if": {
+                  "var": "roll",
+                  "op": ">=",
+                  "value": 3
+                },
+                "then": [
+                  { "do": "add", "var": "gems", "by": 1 },
+                  {
+                    "do": "notify",
+                    "style": "success",
+                    "text": "You found a crystal!"
+                  }
+                ],
+                "else": [
+                  { "do": "subtract", "var": "lives", "by": 1 },
+                  {
+                    "do": "notify",
+                    "style": "error",
+                    "text": "A cave-in! You lost a life."
+                  },
+                  {
+                    "do": "effect",
+                    "target": "gameTitle",
+                    "effect": "shake"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "do": "if",
+            "if": {
+              "var": "lives",
+              "op": "<=",
+              "value": 0
+            },
+            "then": [
+              { "do": "goto", "state": "lost" }
+            ],
+            "else": [
+              {
+                "do": "if",
+                "if": {
+                  "var": "gems",
+                  "op": ">=",
+                  "value": 8
+                },
+                "then": [
+                  { "do": "goto", "state": "won" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "id": "gameTitle",
+      "text": "You escaped with {gems} crystals!",
+      "level": 2,
+      "align": "center",
+      "onlyIn": ["won"]
+    },
+    {
+      "type": "heading",
+      "text": "The expedition is over",
+      "level": 2,
+      "align": "center",
+      "onlyIn": ["lost"]
+    },
+    {
+      "type": "text",
+      "text": "You collected {gems} crystals.",
+      "align": "center",
+      "onlyIn": ["won", "lost"]
+    },
+    {
+      "type": "button",
+      "text": "Save this score",
+      "onlyIn": ["won", "lost"],
+      "disabledIf": {
+        "var": "submitted",
+        "op": "==",
+        "value": true
+      },
+      "action": {
+        "do": "run",
+        "actions": [
+          {
+            "do": "submitscore",
+            "board": "main",
+            "var": "gems"
+          },
+          {
+            "do": "set",
+            "var": "submitted",
+            "value": true
+          },
+          {
+            "do": "notify",
+            "style": "success",
+            "text": "Score saved!"
+          }
+        ]
+      }
+    },
+    {
+      "type": "scoreboard",
+      "board": "main"
+    }
+  ]
+}
