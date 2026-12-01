@@ -60,6 +60,7 @@
     },
     {
       "type": "text",
+      "id": "gemCount",
       "text": "💎 Crystals: {gems}   ❤️ Lives: {lives}",
       "align": "center",
       "onlyIn": ["playing"]
