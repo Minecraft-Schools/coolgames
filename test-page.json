@@ -1,745 +1,143 @@
 {
   "title": "Feature test",
   "favicon": "🧪",
-  "vars": {
-    "coins": 10,
-    "cost": 4,
-    "level": 1,
-    "score": 0,
-    "best": 0,
-    "left": 15,
-    "n": 0,
-    "nick": "none"
-  },
-  "persist": [
-    "best",
-    "coins",
-    "level",
-    "nick"
-  ],
-  "boards": {
-    "main": {
-      "sort": "high"
-    },
-    "speed": {
-      "sort": "low"
-    }
-  },
+  "vars": { "coins": 10, "cost": 4, "level": 1, "score": 0, "best": 0, "left": 15, "n": 0, "nick": "none" },
+  "persist": ["best", "coins", "level", "nick"],
+  "boards": { "main": { "sort": "high" }, "speed": { "sort": "low" } },
   "defs": {
-    "buy": {
-      "do": "run",
-      "actions": [
-        {
-          "do": "subtract",
-          "var": "coins",
-          "byVar": "cost"
-        },
-        {
-          "do": "multiply",
-          "var": "cost",
-          "by": 2
-        },
-        {
-          "do": "add",
-          "var": "level",
-          "by": 1
-        },
-        {
-          "do": "effect",
-          "target": "shop",
-          "effect": "pulse"
-        },
-        {
-          "do": "notify",
-          "text": "Bought! Level {level}",
-          "style": "success"
-        }
-      ]
-    },
-    "bonus": {
-      "do": "repeat",
-      "times": 5,
-      "actions": [
-        {
-          "do": "add",
-          "var": "coins",
-          "by": 1
-        }
-      ]
-    },
-    "playagain": {
-      "do": "run",
-      "actions": [
-        {
-          "do": "set",
-          "var": "coins",
-          "value": 10
-        },
-        {
-          "do": "set",
-          "var": "cost",
-          "value": 4
-        },
-        {
-          "do": "set",
-          "var": "level",
-          "value": 1
-        },
-        {
-          "do": "set",
-          "var": "score",
-          "value": 0
-        },
-        {
-          "do": "timer",
-          "target": "clock",
-          "op": "reset"
-        },
-        {
-          "do": "notify",
-          "text": "Fresh start",
-          "style": "info"
-        }
-      ]
-    }
+    "buy": { "do": "run", "actions": [
+      { "do": "subtract", "var": "coins", "byVar": "cost" },
+      { "do": "multiply", "var": "cost", "by": 2 },
+      { "do": "add", "var": "level", "by": 1 },
+      { "do": "effect", "target": "shop", "effect": "pulse" },
+      { "do": "notify", "text": "Bought! Level {level}", "style": "success" }
+    ] },
+    "bonus": { "do": "repeat", "times": 5, "actions": [ { "do": "add", "var": "coins", "by": 1 } ] },
+    "playagain": { "do": "run", "actions": [
+      { "do": "set", "var": "coins", "value": 10 },
+      { "do": "set", "var": "cost", "value": 4 },
+      { "do": "set", "var": "level", "value": 1 },
+      { "do": "set", "var": "score", "value": 0 },
+      { "do": "timer", "target": "clock", "op": "reset" },
+      { "do": "notify", "text": "Fresh start", "style": "info" }
+    ] }
   },
-  "onload": {
-    "do": "run",
-    "actions": [
-      {
-        "do": "settext",
-        "target": "welcome",
-        "text": "Loaded. Saved best: {best}, coins: {coins}, level: {level}, name: {nick}"
-      },
-      {
-        "do": "notify",
-        "text": "onload ran (a sound must NOT play)",
-        "style": "info"
-      },
-      {
-        "do": "playsound",
-        "target": "ding"
-      }
-    ]
-  },
+  "onload": { "do": "run", "actions": [
+    { "do": "settext", "target": "welcome", "text": "Loaded. Saved best: {best}, coins: {coins}, level: {level}, name: {nick}" },
+    { "do": "notify", "text": "onload ran (a sound must NOT play)", "style": "info" },
+    { "do": "playsound", "target": "ding" }
+  ] },
   "body": [
-    {
-      "type": "heading",
-      "text": "Feature test page",
-      "level": 1
-    },
-    {
-      "type": "text",
-      "id": "welcome",
-      "text": "Loading..."
-    },
-    {
-      "type": "text",
-      "text": "Coins {coins}  |  Cost {cost}  |  Level {level}  |  Score {score}  |  Best {best}  |  Left {left}  |  n {n}  |  Name {nick}"
-    },
-    {
-      "type": "link",
-      "text": "Open the validator (about:validate)",
-      "to": "about:validate"
-    },
-    {
-      "type": "divider"
-    },
-    {
-      "type": "heading",
-      "text": "1. Math and comparison",
-      "level": 2
-    },
-    {
-      "type": "box",
-      "layout": "horizontal",
-      "gap": 8,
-      "children": [
-        {
-          "type": "button",
-          "text": "+1 coin",
-          "action": {
-            "do": "add",
-            "var": "coins",
-            "by": 1
-          }
-        },
-        {
-          "type": "button",
-          "text": "-2 coins",
-          "action": {
-            "do": "subtract",
-            "var": "coins",
-            "by": 2
-          }
-        },
-        {
-          "type": "button",
-          "text": "Clamp coins 0-20",
-          "action": {
-            "do": "clamp",
-            "var": "coins",
-            "min": 0,
-            "max": 20
-          }
-        },
-        {
-          "type": "button",
-          "text": "Score +10",
-          "action": {
-            "do": "add",
-            "var": "score",
-            "by": 10
-          }
-        }
-      ]
-    },
-    {
-      "type": "box",
-      "layout": "horizontal",
-      "gap": 8,
-      "children": [
-        {
-          "type": "button",
-          "text": "Score x2",
-          "action": {
-            "do": "multiply",
-            "var": "score",
-            "by": 2
-          }
-        },
-        {
-          "type": "button",
-          "text": "Score / 2",
-          "action": {
-            "do": "divide",
-            "var": "score",
-            "by": 2
-          }
-        },
-        {
-          "type": "button",
-          "text": "Score / 0 (does nothing)",
-          "color": "#5F6368",
-          "action": {
-            "do": "divide",
-            "var": "score",
-            "by": 0
-          }
-        },
-        {
-          "type": "button",
-          "text": "Copy score to best",
-          "action": {
-            "do": "set",
-            "var": "best",
-            "fromVar": "score"
-          }
-        }
-      ]
-    },
-    {
-      "type": "text",
-      "text": "Score is higher than best",
-      "showIf": {
-        "var": "score",
-        "op": ">",
-        "other": "best"
-      }
-    },
-    {
-      "type": "text",
-      "text": "Score is not higher than best",
-      "showIf": {
-        "var": "score",
-        "op": "<=",
-        "other": "best"
-      }
-    },
-    {
-      "type": "button",
-      "text": "Locked until coins >= cost",
-      "disabledIf": {
-        "var": "coins",
-        "op": "<",
-        "other": "cost"
-      },
-      "action": {
-        "do": "notify",
-        "text": "Unlocked and clicked",
-        "style": "success"
-      }
-    },
-    {
-      "type": "divider"
-    },
-    {
-      "type": "heading",
-      "text": "2. Timer and feedback",
-      "level": 2
-    },
-    {
-      "type": "countdown",
-      "id": "clock",
-      "seconds": 15,
-      "label": "Time:",
-      "var": "left",
-      "autostart": false,
-      "onzero": {
-        "do": "run",
-        "actions": [
-          {
-            "do": "notify",
-            "text": "Time is up! Score {score}",
-            "style": "error"
-          },
-          {
-            "do": "effect",
-            "target": "clock",
-            "effect": "shake"
-          }
-        ]
-      }
-    },
-    {
-      "type": "box",
-      "layout": "horizontal",
-      "gap": 8,
-      "children": [
-        {
-          "type": "button",
-          "text": "Start",
-          "action": {
-            "do": "timer",
-            "target": "clock",
-            "op": "start"
-          }
-        },
-        {
-          "type": "button",
-          "text": "Pause",
-          "color": "#5F6368",
-          "action": {
-            "do": "timer",
-            "target": "clock",
-            "op": "pause"
-          }
-        },
-        {
-          "type": "button",
-          "text": "Reset",
-          "color": "#5F6368",
-          "action": {
-            "do": "timer",
-            "target": "clock",
-            "op": "reset"
-          }
-        },
-        {
-          "type": "button",
-          "text": "Tap! ({score})",
-          "disabledIf": {
-            "var": "left",
-            "op": "<=",
-            "value": 0
-          },
-          "action": {
-            "do": "run",
-            "actions": [
-              {
-                "do": "add",
-                "var": "score",
-                "by": 1
-              },
-              {
-                "do": "effect",
-                "target": "clock",
-                "effect": "pulse"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "box",
-      "layout": "horizontal",
-      "gap": 8,
-      "children": [
-        {
-          "type": "button",
-          "text": "Toast: info",
-          "action": {
-            "do": "notify",
-            "text": "An info toast",
-            "style": "info"
-          }
-        },
-        {
-          "type": "button",
-          "text": "Toast: success",
-          "color": "#2E7D32",
-          "action": {
-            "do": "notify",
-            "text": "A success toast",
-            "style": "success"
-          }
-        },
-        {
-          "type": "button",
-          "text": "Toast: error",
-          "color": "#D93025",
-          "action": {
-            "do": "notify",
-            "text": "An error toast",
-            "style": "error"
-          }
-        },
-        {
-          "type": "button",
-          "text": "Spam 4 toasts (max 3 show)",
-          "action": {
-            "do": "run",
-            "actions": [
-              {
-                "do": "notify",
-                "text": "Toast 1",
-                "style": "info"
-              },
-              {
-                "do": "notify",
-                "text": "Toast 2",
-                "style": "info"
-              },
-              {
-                "do": "notify",
-                "text": "Toast 3",
-                "style": "info"
-              },
-              {
-                "do": "notify",
-                "text": "Toast 4 (should be dropped)",
-                "style": "error"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "box",
-      "id": "fxbox",
-      "color": "#2D3A4A",
-      "padding": 12,
-      "children": [
-        {
-          "type": "text",
-          "text": "Effect target box",
-          "color": "#FFFFFF"
-        }
-      ]
-    },
-    {
-      "type": "box",
-      "layout": "horizontal",
-      "gap": 8,
-      "children": [
-        {
-          "type": "button",
-          "text": "Flash",
-          "action": {
-            "do": "effect",
-            "target": "fxbox",
-            "effect": "flash"
-          }
-        },
-        {
-          "type": "button",
-          "text": "Pulse",
-          "action": {
-            "do": "effect",
-            "target": "fxbox",
-            "effect": "pulse"
-          }
-        },
-        {
-          "type": "button",
-          "text": "Shake",
-          "action": {
-            "do": "effect",
-            "target": "fxbox",
-            "effect": "shake"
-          }
-        }
-      ]
-    },
-    {
-      "type": "sound",
-      "id": "ding",
-      "asset": 1,
-      "title": "Test sound (put your own audio asset id here)"
-    },
-    {
-      "type": "button",
-      "text": "Play the sound with playsound",
-      "action": {
-        "do": "playsound",
-        "target": "ding"
-      }
-    },
-    {
-      "type": "divider"
-    },
-    {
-      "type": "heading",
-      "text": "3. Saved data (best, coins, level, nick) and scoreboards",
-      "level": 2
-    },
-    {
-      "type": "text",
-      "text": "Reload the page: best, coins, level and name should come back. Score, cost, left and n reset."
-    },
-    {
-      "type": "box",
-      "layout": "horizontal",
-      "gap": 8,
-      "children": [
-        {
-          "type": "input",
-          "id": "nickbox",
-          "placeholder": "Type a name (letters)",
-          "maxLength": 20,
-          "width": 200
-        },
-        {
-          "type": "button",
-          "text": "Save name",
-          "action": {
-            "do": "set",
-            "var": "nick",
-            "from": "nickbox"
-          }
-        }
-      ]
-    },
-    {
-      "type": "box",
-      "layout": "horizontal",
-      "gap": 8,
-      "children": [
-        {
-          "type": "button",
-          "text": "Finish run (submit score)",
-          "action": {
-            "do": "run",
-            "actions": [
-              {
-                "do": "submitscore",
-                "board": "main",
-                "var": "score"
-              },
-              {
-                "do": "if",
-                "if": {
-                  "var": "score",
-                  "op": ">",
-                  "other": "best"
-                },
-                "then": [
-                  {
-                    "do": "set",
-                    "var": "best",
-                    "fromVar": "score"
-                  }
-                ]
-              },
-              {
-                "do": "set",
-                "var": "score",
-                "value": 0
-              }
-            ]
-          }
-        },
-        {
-          "type": "button",
-          "text": "Submit random time (lower is better)",
-          "action": {
-            "do": "run",
-            "actions": [
-              {
-                "do": "random",
-                "var": "n",
-                "min": 1,
-                "max": 100
-              },
-              {
-                "do": "submitscore",
-                "board": "speed",
-                "var": "n"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "type": "box",
-      "layout": "horizontal",
-      "gap": 24,
-      "children": [
-        {
-          "type": "scoreboard",
-          "board": "main",
-          "title": "Best runs (high)"
-        },
-        {
-          "type": "scoreboard",
-          "board": "speed",
-          "title": "Best times (low)"
-        }
-      ]
-    },
-    {
-      "type": "divider"
-    },
-    {
-      "type": "heading",
-      "text": "4. Inspector",
-      "level": 2
-    },
-    {
-      "type": "text",
-      "text": "Press F12, choose Variables. Values update about once a second, persisted ones are marked *, and Recent actions lists what you clicked."
-    },
-    {
-      "type": "divider"
-    },
-    {
-      "type": "heading",
-      "text": "5. Repeat and named actions",
-      "level": 2
-    },
-    {
-      "type": "box",
-      "id": "shop",
-      "layout": "horizontal",
-      "gap": 8,
-      "padding": 8,
-      "color": "#26323F",
-      "children": [
-        {
-          "type": "button",
-          "text": "Buy (cost {cost})",
-          "disabledIf": {
-            "var": "coins",
-            "op": "<",
-            "other": "cost"
-          },
-          "action": {
-            "do": "call",
-            "name": "buy"
-          }
-        },
-        {
-          "type": "button",
-          "text": "+5 coins (named repeat)",
-          "action": {
-            "do": "call",
-            "name": "bonus"
-          }
-        },
-        {
-          "type": "button",
-          "text": "Play again",
-          "color": "#5F6368",
-          "action": {
-            "do": "call",
-            "name": "playagain"
-          }
-        }
-      ]
-    },
-    {
-      "type": "box",
-      "layout": "horizontal",
-      "gap": 8,
-      "children": [
-        {
-          "type": "button",
-          "text": "Repeat 20: score +1",
-          "action": {
-            "do": "repeat",
-            "times": 20,
-            "actions": [
-              {
-                "do": "add",
-                "var": "score",
-                "by": 1
-              }
-            ]
-          }
-        },
-        {
-          "type": "button",
-          "text": "Nested repeat 20x20 (stops short of +400)",
-          "color": "#D93025",
-          "action": {
-            "do": "repeat",
-            "times": 20,
-            "actions": [
-              {
-                "do": "repeat",
-                "times": 20,
-                "actions": [
-                  {
-                    "do": "add",
-                    "var": "score",
-                    "by": 1
-                  }
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "type": "button",
-          "text": "Call a missing name (nothing)",
-          "color": "#5F6368",
-          "action": {
-            "do": "call",
-            "name": "nope"
-          }
-        }
-      ]
-    },
-    {
-      "type": "button",
-      "text": "Budget stress: click ~6 times quickly",
-      "color": "#D93025",
-      "action": {
-        "do": "repeat",
-        "times": 20,
-        "actions": [
-          {
-            "do": "after",
-            "seconds": 0.1,
-            "actions": [
-              {
-                "do": "repeat",
-                "times": 20,
-                "actions": [
-                  {
-                    "do": "add",
-                    "var": "n",
-                    "by": 1
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      }
-    }
+    { "type": "heading", "text": "Feature test page", "level": 1 },
+    { "type": "text", "id": "welcome", "text": "Loading..." },
+    { "type": "text", "text": "Coins {coins}  |  Cost {cost}  |  Level {level}  |  Score {score}  |  Best {best}  |  Left {left}  |  n {n}  |  Name {nick}" },
+    { "type": "text", "text": "To run the validator, type about:validate in the address bar (websites can't link to about: pages)." },
+    { "type": "divider" },
+
+    { "type": "heading", "text": "1. Math and comparison", "level": 2 },
+    { "type": "box", "layout": "horizontal", "gap": 8, "children": [
+      { "type": "button", "text": "+1 coin", "action": { "do": "add", "var": "coins", "by": 1 } },
+      { "type": "button", "text": "-2 coins", "action": { "do": "subtract", "var": "coins", "by": 2 } },
+      { "type": "button", "text": "Clamp coins 0-20", "action": { "do": "clamp", "var": "coins", "min": 0, "max": 20 } },
+      { "type": "button", "text": "Score +10", "action": { "do": "add", "var": "score", "by": 10 } }
+    ] },
+    { "type": "box", "layout": "horizontal", "gap": 8, "children": [
+      { "type": "button", "text": "Score x2", "action": { "do": "multiply", "var": "score", "by": 2 } },
+      { "type": "button", "text": "Score / 2", "action": { "do": "divide", "var": "score", "by": 2 } },
+      { "type": "button", "text": "Score / 0 (does nothing)", "color": "#5F6368", "action": { "do": "divide", "var": "score", "by": 0 } },
+      { "type": "button", "text": "Copy score to best", "action": { "do": "set", "var": "best", "fromVar": "score" } }
+    ] },
+    { "type": "text", "text": "Score is higher than best", "showIf": { "var": "score", "op": ">", "other": "best" } },
+    { "type": "text", "text": "Score is not higher than best", "showIf": { "var": "score", "op": "<=", "other": "best" } },
+    { "type": "button", "text": "Locked until coins >= cost", "disabledIf": { "var": "coins", "op": "<", "other": "cost" },
+      "action": { "do": "notify", "text": "Unlocked and clicked", "style": "success" } },
+    { "type": "divider" },
+
+    { "type": "heading", "text": "2. Timer and feedback", "level": 2 },
+    { "type": "countdown", "id": "clock", "seconds": 15, "label": "Time:", "var": "left", "autostart": false,
+      "onzero": { "do": "run", "actions": [
+        { "do": "notify", "text": "Time is up! Score {score}", "style": "error" },
+        { "do": "effect", "target": "clock", "effect": "shake" }
+      ] } },
+    { "type": "box", "layout": "horizontal", "gap": 8, "children": [
+      { "type": "button", "text": "Start", "action": { "do": "timer", "target": "clock", "op": "start" } },
+      { "type": "button", "text": "Pause", "color": "#5F6368", "action": { "do": "timer", "target": "clock", "op": "pause" } },
+      { "type": "button", "text": "Reset", "color": "#5F6368", "action": { "do": "timer", "target": "clock", "op": "reset" } },
+      { "type": "button", "text": "Tap! ({score})", "disabledIf": { "var": "left", "op": "<=", "value": 0 },
+        "action": { "do": "run", "actions": [
+          { "do": "add", "var": "score", "by": 1 },
+          { "do": "effect", "target": "clock", "effect": "pulse" }
+        ] } }
+    ] },
+    { "type": "box", "layout": "horizontal", "gap": 8, "children": [
+      { "type": "button", "text": "Toast: info", "action": { "do": "notify", "text": "An info toast", "style": "info" } },
+      { "type": "button", "text": "Toast: success", "color": "#2E7D32", "action": { "do": "notify", "text": "A success toast", "style": "success" } },
+      { "type": "button", "text": "Toast: error", "color": "#D93025", "action": { "do": "notify", "text": "An error toast", "style": "error" } },
+      { "type": "button", "text": "Spam 4 toasts (max 3 show)", "action": { "do": "run", "actions": [
+        { "do": "notify", "text": "Toast 1", "style": "info" },
+        { "do": "notify", "text": "Toast 2", "style": "info" },
+        { "do": "notify", "text": "Toast 3", "style": "info" },
+        { "do": "notify", "text": "Toast 4 (should be dropped)", "style": "error" }
+      ] } }
+    ] },
+    { "type": "box", "id": "fxbox", "color": "#2D3A4A", "padding": 12, "children": [
+      { "type": "text", "text": "Effect target box", "color": "#FFFFFF" }
+    ] },
+    { "type": "box", "layout": "horizontal", "gap": 8, "children": [
+      { "type": "button", "text": "Flash", "action": { "do": "effect", "target": "fxbox", "effect": "flash" } },
+      { "type": "button", "text": "Pulse", "action": { "do": "effect", "target": "fxbox", "effect": "pulse" } },
+      { "type": "button", "text": "Shake", "action": { "do": "effect", "target": "fxbox", "effect": "shake" } }
+    ] },
+    { "type": "sound", "id": "ding", "asset": 1, "title": "Test sound (put your own audio asset id here)" },
+    { "type": "button", "text": "Play the sound with playsound", "action": { "do": "playsound", "target": "ding" } },
+    { "type": "divider" },
+
+    { "type": "heading", "text": "3. Saved data (best, coins, level, nick) and scoreboards", "level": 2 },
+    { "type": "text", "text": "Reload the page: best, coins, level and name should come back. Score, cost, left and n reset." },
+    { "type": "box", "layout": "horizontal", "gap": 8, "children": [
+      { "type": "input", "id": "nickbox", "placeholder": "Type a name (letters)", "maxLength": 20, "width": 200 },
+      { "type": "button", "text": "Save name", "action": { "do": "set", "var": "nick", "from": "nickbox" } }
+    ] },
+    { "type": "box", "layout": "horizontal", "gap": 8, "children": [
+      { "type": "button", "text": "Finish run (submit score)", "action": { "do": "run", "actions": [
+        { "do": "submitscore", "board": "main", "var": "score" },
+        { "do": "if", "if": { "var": "score", "op": ">", "other": "best" },
+          "then": [ { "do": "set", "var": "best", "fromVar": "score" } ] },
+        { "do": "set", "var": "score", "value": 0 }
+      ] } },
+      { "type": "button", "text": "Submit random time (lower is better)", "action": { "do": "run", "actions": [
+        { "do": "random", "var": "n", "min": 1, "max": 100 },
+        { "do": "submitscore", "board": "speed", "var": "n" }
+      ] } }
+    ] },
+    { "type": "box", "layout": "horizontal", "gap": 24, "children": [
+      { "type": "scoreboard", "board": "main", "title": "Best runs (high)" },
+      { "type": "scoreboard", "board": "speed", "title": "Best times (low)" }
+    ] },
+    { "type": "divider" },
+
+    { "type": "heading", "text": "4. Inspector", "level": 2 },
+    { "type": "text", "text": "Press F12, choose Variables. Values update about once a second, persisted ones are marked *, and Recent actions lists what you clicked." },
+    { "type": "divider" },
+
+    { "type": "heading", "text": "5. Repeat and named actions", "level": 2 },
+    { "type": "box", "id": "shop", "layout": "horizontal", "gap": 8, "padding": 8, "color": "#26323F", "children": [
+      { "type": "button", "text": "Buy (cost {cost})", "disabledIf": { "var": "coins", "op": "<", "other": "cost" },
+        "action": { "do": "call", "name": "buy" } },
+      { "type": "button", "text": "+5 coins (named repeat)", "action": { "do": "call", "name": "bonus" } },
+      { "type": "button", "text": "Play again", "color": "#5F6368", "action": { "do": "call", "name": "playagain" } }
+    ] },
+    { "type": "box", "layout": "horizontal", "gap": 8, "children": [
+      { "type": "button", "text": "Repeat 20: score +1", "action": { "do": "repeat", "times": 20, "actions": [ { "do": "add", "var": "score", "by": 1 } ] } },
+      { "type": "button", "text": "Nested repeat 20x20 (stops short of +400)", "color": "#D93025",
+        "action": { "do": "repeat", "times": 20, "actions": [
+          { "do": "repeat", "times": 20, "actions": [ { "do": "add", "var": "score", "by": 1 } ] }
+        ] } },
+      { "type": "button", "text": "Call a missing name (nothing)", "color": "#5F6368", "action": { "do": "call", "name": "nope" } }
+    ] },
+    { "type": "button", "text": "Budget stress: click ~6 times quickly", "color": "#D93025",
+      "action": { "do": "repeat", "times": 20, "actions": [
+        { "do": "after", "seconds": 0.1, "actions": [ { "do": "repeat", "times": 20, "actions": [ { "do": "add", "var": "n", "by": 1 } ] } ] }
+      ] } }
   ]
 }
