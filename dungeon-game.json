@@ -1,0 +1,119 @@
+{
+  "title": "Dungeon Duel",
+  "description": "Survive the fight and defeat the Stone Golem.",
+  "vars": {
+    "health": 6,
+    "golem": 8,
+    "potion": true
+  },
+  "states": ["battle", "won", "lost"],
+  "startState": "battle",
+  "onEnter": {
+    "battle": {
+      "do": "run",
+      "actions": [
+        { "do": "set", "var": "health", "value": 6 },
+        { "do": "set", "var": "golem", "value": 8 },
+        { "do": "set", "var": "potion", "value": true }
+      ]
+    },
+    "won": {
+      "do": "notify",
+      "text": "The golem collapses! You win!",
+      "style": "success"
+    },
+    "lost": {
+      "do": "notify",
+      "text": "You fall in battle. The dungeon claims another challenger.",
+      "style": "error"
+    }
+  },
+  "body": [
+    {
+      "type": "heading",
+      "text": "Dungeon Duel",
+      "level": 1
+    },
+    {
+      "type": "text",
+      "text": "A Stone Golem blocks the exit. Hit hard, but keep an eye on your health."
+    },
+    {
+      "type": "text",
+      "text": "Your health: {health}  |  Golem health: {golem}  |  Potion ready: {potion}",
+      "onlyIn": ["battle"]
+    },
+    {
+      "type": "button",
+      "text": "Strike — deal 2 damage",
+      "onlyIn": ["battle"],
+      "action": {
+        "do": "run",
+        "actions": [
+          { "do": "subtract", "var": "golem", "by": 2 },
+          {
+            "do": "if",
+            "if": { "var": "golem", "op": "<=", "value": 0 },
+            "then": [
+              { "do": "goto", "state": "won" }
+            ],
+            "else": [
+              { "do": "subtract", "var": "health", "by": 1 },
+              {
+                "do": "if",
+                "if": { "var": "health", "op": "<=", "value": 0 },
+                "then": [
+                  { "do": "goto", "state": "lost" }
+                ],
+                "else": [
+                  { "do": "notify", "text": "The golem strikes back! You lose 1 health.", "style": "error" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "button",
+      "text": "Use potion — restore 2 health",
+      "onlyIn": ["battle"],
+      "disabledIf": { "var": "potion", "op": "==", "value": false },
+      "action": {
+        "do": "run",
+        "actions": [
+          { "do": "add", "var": "health", "by": 2 },
+          { "do": "clamp", "var": "health", "min": 0, "max": 6 },
+          { "do": "flip", "var": "potion" },
+          { "do": "subtract", "var": "health", "by": 1 },
+          {
+            "do": "if",
+            "if": { "var": "health", "op": "<=", "value": 0 },
+            "then": [
+              { "do": "goto", "state": "lost" }
+            ],
+            "else": [
+              { "do": "notify", "text": "You heal, but the golem lands a blow.", "style": "info" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "text": "Victory! You defeated the Stone Golem with {health} health remaining.",
+      "onlyIn": ["won"]
+    },
+    {
+      "type": "text",
+      "text": "The golem still guards the exit. Try a different strategy next time.",
+      "onlyIn": ["lost"]
+    },
+    {
+      "type": "button",
+      "text": "Fight again",
+      "onlyIn": ["won", "lost"],
+      "action": { "do": "goto", "state": "battle" }
+    }
+  ]
+}
