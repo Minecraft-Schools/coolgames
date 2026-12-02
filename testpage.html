@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HTML test</title>
+  <meta name="favicon" content="🧪">
+  <meta name="description" content="Checks the HTML compiler">
+  <script type="application/json">
+  { "vars": { "coins": 10, "cost": 4, "level": 1, "left": 15, "volume": 3 },
+    "persist": ["coins", "level"],
+    "defs": {
+      "buy": { "do": "run", "actions": [
+        { "do": "subtract", "var": "coins", "byVar": "cost" },
+        { "do": "multiply", "var": "cost", "by": 2 },
+        { "do": "add", "var": "level", "by": 1 },
+        { "do": "notify", "text": "Bought! Level {level}", "style": "success" }
+      ] }
+    } }
+  </script>
+</head>
+<body style="background:#1b1f27; color:#ffffff">
+  <h1>HTML test page</h1>
+  <p>Coins {coins} | Cost {cost} | Level {level}<br>This is a second line &amp; an entity: &copy;</p>
+  <p style="text-align:center; color:#7CFC9A">A centered green paragraph.</p>
+  <a href="/other.html">A link to /other</a>
+  <hr>
+
+  <h2>Buttons and containers</h2>
+  <div id="shop" style="display:flex; gap:8px; padding:8px; background:#26323f">
+    <button data-action='{"do":"call","name":"buy"}'
+            data-disabled-if='{"var":"coins","op":"<","other":"cost"}'>Buy (cost {cost})</button>
+    <button data-action='{"do":"add","var":"coins","by":5}'>+5 coins</button>
+    <button data-action='{"do":"effect","target":"shop","effect":"pulse"}' style="background:#5F6368">Pulse the box</button>
+  </div>
+
+  <h2>Timer</h2>
+  <x-countdown id="clock" seconds="15" label="Time:" data-var="left" autostart="false"
+                data-onzero='{"do":"notify","text":"Time is up!","style":"error"}'></x-countdown>
+  <div style="display:flex; gap:8px">
+    <button data-action='{"do":"timer","target":"clock","op":"start"}'>Start</button>
+    <button data-action='{"do":"timer","target":"clock","op":"pause"}'>Pause</button>
+    <button data-action='{"do":"timer","target":"clock","op":"reset"}'>Reset</button>
+  </div>
+
+  <h2>Form controls</h2>
+  <div style="display:flex; gap:8px">
+    <input type="text" id="nick" placeholder="Your name" maxlength="20" style="width:200px"
+           data-onenter='{"do":"settext","target":"echo","from":"nick","prefix":"Hello, ","suffix":"!"}'>
+    <button data-action='{"do":"settext","target":"echo","from":"nick","prefix":"Hello, ","suffix":"!"}'>Greet</button>
+  </div>
+  <p id="echo">Type a name and press Enter or Greet.</p>
+  <select id="pick" data-onchange='{"do":"notify","text":"Changed","style":"info"}'>
+    <option>Apple</option><option selected>Banana</option><option>Cherry</option>
+  </select>
+  <label><input type="checkbox" id="agree" data-onchange='{"do":"notify","text":"Checkbox changed","style":"info"}'> I agree</label>
+  <input type="range" id="vol" min="0" max="10" value="3" style="width:260px"
+         data-onchange='{"do":"set","var":"volume","from":"vol"}'>
+  <p>Volume {volume}</p>
+
+  <h2>Lists, table, quote, details, grid</h2>
+  <ul><li>One<li>Two with <b>bold</b><li>Three</ul>
+  <ol><li>First</li><li>Second</li></ol>
+  <table>
+    <tr><th>Name<th>Score
+    <tr><td>Ann<td>10
+    <tr><td>Bob<td>12
+  </table>
+  <blockquote cite="Someone wise">A short quote.</blockquote>
+  <details open><summary>More info</summary><p>Hidden until opened.</p></details>
+  <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px">
+    <p>Cell A</p><p>Cell B</p><p>Cell C</p>
+  </div>
+  <img src="asset:123456" width="64" height="64" alt="Logo">
+
+  <h2>Saved data</h2>
+  <x-scoreboard board="main" title="Best runs"></x-scoreboard>
+</body>
+</html>
