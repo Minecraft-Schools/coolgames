@@ -5,8 +5,9 @@
   <meta name="favicon" content="🧪">
   <meta name="description" content="Checks the HTML compiler">
   <script type="application/json">
-  { "vars": { "coins": 10, "cost": 4, "level": 1, "left": 15, "volume": 3 },
+  { "vars": { "coins": 10, "cost": 4, "level": 1, "left": 15, "volume": 3, "score": 0 },
     "persist": ["coins", "level"],
+    "boards": { "main": { "sort": "high" } },
     "defs": {
       "buy": { "do": "run", "actions": [
         { "do": "subtract", "var": "coins", "byVar": "cost" },
@@ -65,13 +66,18 @@
     <tr><td>Bob<td>12
   </table>
   <blockquote cite="Someone wise">A short quote.</blockquote>
-  <details open><summary>More info</summary><p>Hidden until opened.</p></details>
+  <details><summary>More info</summary><p>Hidden until opened.</p></details>
   <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px">
     <p>Cell A</p><p>Cell B</p><p>Cell C</p>
   </div>
   <img src="asset:123456" width="64" height="64" alt="Logo">
 
   <h2>Saved data</h2>
+  <p>Score {score}</p>
+  <div style="display:flex; gap:8px">
+    <button data-action='{"do":"add","var":"score","by":1}'>+1 score</button>
+    <button data-action='{"do":"run","actions":[{"do":"submitscore","board":"main","var":"score"},{"do":"set","var":"score","value":0}]}'>Submit score</button>
+  </div>
   <x-scoreboard board="main" title="Best runs"></x-scoreboard>
 </body>
 </html>
