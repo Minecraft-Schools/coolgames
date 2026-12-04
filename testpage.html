@@ -1,83 +1,54 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>HTML test</title>
-  <meta name="favicon" content="🧪">
-  <meta name="description" content="Checks the HTML compiler">
+  <title>Style test</title>
   <script type="application/json">
-  { "vars": { "coins": 10, "cost": 4, "level": 1, "left": 15, "volume": 3, "score": 0 },
-    "persist": ["coins", "level"],
-    "boards": { "main": { "sort": "high" } },
-    "defs": {
-      "buy": { "do": "run", "actions": [
-        { "do": "subtract", "var": "coins", "byVar": "cost" },
-        { "do": "multiply", "var": "cost", "by": 2 },
-        { "do": "add", "var": "level", "by": 1 },
-        { "do": "notify", "text": "Bought! Level {level}", "style": "success" }
-      ] }
-    } }
+  { "vars": { "coins": 3 } }
   </script>
+  <style>
+    body { background:#14181f; color:#e6e6e6; font-size:16px }
+    h1 { color:#ffcc00; text-align:center; margin-bottom:12px }
+    .card { background:#26323f; padding:12px 16px; border:2px solid #7cfc9a; border-radius:10px; margin:8px 0; width:60% }
+    .row { display:flex; justify-content:space-between; gap:8px; padding:8px; background:#1d2430; border-radius:8px }
+    p.note { font-style:italic; color:#aaaaaa }
+    #special { color:#ff8a80 }
+    .big { font-size:24px; font-weight:bold }
+    .small { font-size:12px; text-transform:uppercase }
+    .hidden { display:none }
+    .grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px }
+    .cell { background:#26323f; padding:8px; border-radius:6px }
+    a:hover { color:red }
+    @media (max-width:600px) { .card { width:100% } }
+  </style>
 </head>
-<body style="background:#1b1f27; color:#ffffff">
-  <h1>HTML test page</h1>
-  <p>Coins {coins} | Cost {cost} | Level {level}<br>This is a second line &amp; an entity: &copy;</p>
-  <p style="text-align:center; color:#7CFC9A">A centered green paragraph.</p>
-  <a href="/other.html">A link to /other</a>
-  <hr>
+<body>
+  <h1>Style <b>test</b> page</h1>
 
-  <h2>Buttons and containers</h2>
-  <div id="shop" style="display:flex; gap:8px; padding:8px; background:#26323f">
-    <button data-action='{"do":"call","name":"buy"}'
-            data-disabled-if='{"var":"coins","op":"<","other":"cost"}'>Buy (cost {cost})</button>
-    <button data-action='{"do":"add","var":"coins","by":5}'>+5 coins</button>
-    <button data-action='{"do":"effect","target":"shop","effect":"pulse"}' style="background:#5F6368">Pulse the box</button>
+  <div class="card">
+    <p>Words can be <b>bold</b>, <i>italic</i>, <u>underlined</u>, <s>struck through</s> or <span style="color:#ff5555">red</span>
+       inside one paragraph.<br>This is a second line after a line break.</p>
+    <p class="note" id="special">An italic note. Its color comes from #special, which beats p.note.</p>
   </div>
 
-  <h2>Timer</h2>
-  <x-countdown id="clock" seconds="15" label="Time:" data-var="left" autostart="false"
-                data-onzero='{"do":"notify","text":"Time is up!","style":"error"}'></x-countdown>
-  <div style="display:flex; gap:8px">
-    <button data-action='{"do":"timer","target":"clock","op":"start"}'>Start</button>
-    <button data-action='{"do":"timer","target":"clock","op":"pause"}'>Pause</button>
-    <button data-action='{"do":"timer","target":"clock","op":"reset"}'>Reset</button>
+  <p>A paragraph with a <a href="/other.html">link in the middle</a> keeps flowing, wraps when the window is narrow,
+     and ends with a second <a href="/third.html">link</a>. Resize the window to watch it wrap.</p>
+
+  <p>Coins right now: <b>{coins}</b> (this paragraph has no link, so it updates live).</p>
+  <div class="row">
+    <button data-action='{"do":"add","var":"coins","by":1}'>+1 coin</button>
+    <button data-action='{"do":"add","var":"coins","by":-1}' style="background:#5F6368">-1 coin</button>
+    <button class="big" data-action='{"do":"set","var":"coins","value":0}' style="background:#D93025">Reset</button>
   </div>
 
-  <h2>Form controls</h2>
-  <div style="display:flex; gap:8px">
-    <input type="text" id="nick" placeholder="Your name" maxlength="20" style="width:200px"
-           data-onenter='{"do":"settext","target":"echo","from":"nick","prefix":"Hello, ","suffix":"!"}'>
-    <button data-action='{"do":"settext","target":"echo","from":"nick","prefix":"Hello, ","suffix":"!"}'>Greet</button>
-  </div>
-  <p id="echo">Type a name and press Enter or Greet.</p>
-  <select id="pick" data-onchange='{"do":"notify","text":"Changed","style":"info"}'>
-    <option>Apple</option><option selected>Banana</option><option>Cherry</option>
-  </select>
-  <label><input type="checkbox" id="agree" data-onchange='{"do":"notify","text":"Checkbox changed","style":"info"}'> I agree</label>
-  <input type="range" id="vol" min="0" max="10" value="3" style="width:260px"
-         data-onchange='{"do":"set","var":"volume","from":"vol"}'>
-  <p>Volume {volume}</p>
+  <p class="big">A big bold line (24px)</p>
+  <p class="small">A small shouting line (12px, uppercase)</p>
+  <p class="hidden">You should never see this (display:none)</p>
+  <p style="color:#999999 !important; color:#ffffff">Important wins: this stays grey.</p>
 
-  <h2>Lists, table, quote, details, grid</h2>
-  <ul><li>One<li>Two with <b>bold</b><li>Three</ul>
-  <ol><li>First</li><li>Second</li></ol>
-  <table>
-    <tr><th>Name<th>Score
-    <tr><td>Ann<td>10
-    <tr><td>Bob<td>12
-  </table>
-  <blockquote cite="Someone wise">A short quote.</blockquote>
-  <details><summary>More info</summary><p>Hidden until opened.</p></details>
-  <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px">
-    <p>Cell A</p><p>Cell B</p><p>Cell C</p>
+  <div class="grid">
+    <div class="cell">Cell one</div>
+    <div class="cell">Cell two</div>
+    <div class="cell">Cell three</div>
   </div>
-  <img src="asset:123456" width="64" height="64" alt="Logo">
-
-  <h2>Saved data</h2>
-  <p>Score {score}</p>
-  <div style="display:flex; gap:8px">
-    <button data-action='{"do":"add","var":"score","by":1}'>+1 score</button>
-    <button data-action='{"do":"run","actions":[{"do":"submitscore","board":"main","var":"score"},{"do":"set","var":"score","value":0}]}'>Submit score</button>
-  </div>
-  <x-scoreboard board="main" title="Best runs"></x-scoreboard>
 </body>
 </html>
