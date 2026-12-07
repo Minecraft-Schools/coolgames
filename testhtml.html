@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Stage E part 2 test</title>
+<script type="application/json">
+{ "vars": { "hp": 60, "name": "traveller" }, "defs": {} }
+</script>
+<style>
+  .btn { background: #2a6fdb; color: #ffffff; border-radius: 8px; padding: 8px; }
+  .btn:hover { background: #1b4fa0; }
+  .plain:hover { color: #b42318; font-weight: bold; }
+  a:hover { color: #b42318; }
+  .box { background: #eef3fc; padding: 10px; border-radius: 6px; border: 2px solid #2a6fdb; }
+  .box:hover { border-color: #b42318; background: #fff4e5; }
+</style>
+</head>
+<body>
+<h1>Stage E part 2</h1>
+
+<h2>1. :hover</h2>
+<button class="btn" data-action='{"do":"notify","text":"clicked"}'>Hover me: darker blue</button>
+<p class="plain">Hover me: red and bold</p>
+<div class="box"><p>Hover the box: orange background, red border</p></div>
+<p><a href="/other">A link: turns red on hover</a></p>
+
+<h2>2. Progress bar bound to a variable</h2>
+<progress data-var="hp" max="100" style="width: 300px; color: #1a7f37"></progress>
+<p>HP: {hp}</p>
+<button data-action='{"do":"subtract","var":"hp","by":15}'>Take damage</button>
+<button data-action='{"do":"add","var":"hp","by":15}'>Heal</button>
+<p>A fixed bar:</p>
+<progress value="35" max="100"></progress>
+
+<h2>3. Radio buttons</h2>
+<label><input type="radio" name="size" value="Small"> Small</label>
+<label><input type="radio" name="size" value="Medium" checked> Medium</label>
+<label><input type="radio" name="size" value="Large"> Large</label>
+<p id="picked">Nothing picked yet</p>
+<button data-action='{"do":"settext","target":"picked","from":"size","prefix":"You chose: ","suffix":"."}'>Show my choice</button>
+
+<h2>4. Multi-line text box</h2>
+<textarea id="notes" rows="5" maxlength="200" placeholder="Write a few lines...">First line
+Second line</textarea>
+<p id="echo">(nothing yet)</p>
+<button data-action='{"do":"settext","target":"echo","from":"notes","prefix":"Typed: "}'>Copy to text</button>
+<button data-action='{"do":"clear","target":"notes"}'>Clear</button>
+
+<h2>5. Live {variables} in a paragraph with a link</h2>
+<p>You have {hp} HP left. <a href="/other">Visit the other page</a> when you are ready.</p>
+<p>(Press Take damage above: the number in this sentence should change.)</p>
+</body>
+</html>
