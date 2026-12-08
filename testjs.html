@@ -1,71 +1,64 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Script test</title>
-  <script type="application/json">
-  { "vars": { "coins": 0, "nick": "none" } }
-  </script>
-  <script>
-    // "coins" comes from the data block above. "clicks" is new: numbers and booleans become page variables.
-    let clicks = 0
-    const prices = [5, 10, 20]
-    let autoId = null
-
-    function addCoin() {
-      coins += 1
-      clicks++
-      if (coins % 5 === 0) notify("Five more coins! You have " + coins, "success")
-    }
-    function resetAll() {
-      coins = 0
-      clicks = 0
-      effect("box", "pulse")
-    }
-    function greet() {
-      const name = value("nickbox").trim()
-      setText("echo", name === "" ? "Please type a name first." : "Hello, " + name + "!")
-    }
-    function startAuto() {
-      if (autoId !== null) return
-      autoId = setInterval(() => { coins += 1 }, 1000)
-      setTimeout(() => { clearInterval(autoId); autoId = null; notify("Auto stopped") }, 5500)
-    }
-    function sumPrices() {
-      console.log("sum =", prices.reduce((a, b) => a + b, 0), "sorted desc =", [...prices].sort((a, b) => b - a))
-    }
-    function stuck() {
-      while (true) {}   // the interpreter must stop this
-    }
-    function oops() {
-      const o = undefined
-      return o.x        // an error: shown in F12 > Console, the page keeps working
-    }
-    console.log("script loaded")
-  </script>
+<title>Stage D test</title>
+<style>
+  .card { background: #eef3fc; padding: 10px; border-radius: 6px; }
+</style>
 </head>
-<body style="background:#14181f; color:#e6e6e6">
-  <h1>Script test</h1>
-  <p>Coins: <b>{coins}</b> &nbsp; Clicks: <b>{clicks}</b></p>
-  <div id="box" style="display:flex; gap:8px; padding:8px; background:#26323f; border-radius:8px">
-    <button onclick="addCoin()">+1 coin</button>
-    <button onclick="resetAll()" style="background:#5F6368">Reset</button>
-    <button onclick="startAuto()">Auto +1/s for 5 s</button>
-  </div>
+<body>
+<h1 id="title">Live page tree</h1>
+<p id="msg">Original text</p>
 
-  <h2>Text goes through the filter</h2>
-  <div style="display:flex; gap:8px">
-    <input type="text" id="nickbox" placeholder="Your name" maxlength="20" style="width:200px" onenter="greet()">
-    <button onclick="greet()">Greet</button>
-  </div>
-  <p id="echo">Type a name and press Enter or Greet.</p>
+<h2>1. Text, style, show / hide</h2>
+<button id="b1">Change text</button>
+<button id="b2">Make it red + bold</button>
+<button id="b3">Toggle the paragraph</button>
+<button id="b4">Remove the title</button>
 
-  <h2>Things that must stay safe</h2>
-  <div style="display:flex; gap:8px">
-    <button onclick="sumPrices()">Log a sum (F12 &gt; Console)</button>
-    <button onclick="oops()" style="background:#D93025">Cause an error</button>
-    <button onclick="stuck()" style="background:#D93025">Infinite loop (gets stopped)</button>
-    <button onclick="while(true){}" style="background:#D93025">Loop in the attribute</button>
-  </div>
-  <p>Press the red loop buttons three times: after the third, scripts are switched off for this page.</p>
+<h2>2. Events from script</h2>
+<p id="clicks">Clicks on the card: 0</p>
+<div class="card" id="card"><p>Click this card (handler added by the script)</p></div>
+<input type="text" id="name" placeholder="Type a name, then click elsewhere">
+<p id="hello">Hello, nobody</p>
+<input type="checkbox" id="check"> <span>Watch me (change event)</span>
+<p id="checkout">unchecked so far</p>
+
+<h2>3. Adding elements</h2>
+<button id="add">Add a line</button>
+<button id="addbox">Add a box with a button</button>
+<div id="list"></div>
+
+<h2>4. Survives a re-render</h2>
+<p>Do the things above, then press Ctrl + (zoom): the changes, added elements and handlers must still be there.</p>
+
+<script>
+let n = 0;
+let clicks = 0;
+$("b1").on("click", el => { $("msg").setText("Changed by a script"); });
+$("b2").on("click", () => { $("msg").setStyle({ color: "#B42318", bold: true, fontSize: 22 }); });
+$("b3").on("click", () => { $("msg").toggle(); });
+$("b4").on("click", () => { $("title").remove(); });
+
+$("card").on("click", () => { clicks++; $("clicks").setText("Clicks on the card: " + clicks); });
+$("name").on("change", el => { $("hello").setText("Hello, " + el.getValue()); });
+$("check").on("change", el => { $("checkout").setText("checkbox is now: " + el.getValue()); });
+
+$("add").on("click", () => {
+  n++;
+  $("list").append({ type: "text", text: "Added line " + n });
+});
+$("addbox").on("click", () => {
+  n++;
+  $("list").append({ type: "box", layout: "horizontal", gap: 8, children: [
+    { type: "text", text: "Box " + n },
+    { type: "button", id: "btn" + n, text: "Remove me" }
+  ] });
+  // the button exists once the text has been filtered; wire it after a moment
+  setTimeout(() => { const b = $("btn" + n); if (b) b.on("click", e => e.remove()); }, 800);
+});
+
+console.log($("nothing") === null ? "missing id gives null" : "unexpected");
+</script>
 </body>
 </html>
