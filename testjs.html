@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Script test</title>
+  <script type="application/json">
+  { "vars": { "coins": 0, "nick": "none" } }
+  </script>
+  <script>
+    // "coins" comes from the data block above. "clicks" is new: numbers and booleans become page variables.
+    let clicks = 0
+    const prices = [5, 10, 20]
+    let autoId = null
+
+    function addCoin() {
+      coins += 1
+      clicks++
+      if (coins % 5 === 0) notify("Five more coins! You have " + coins, "success")
+    }
+    function resetAll() {
+      coins = 0
+      clicks = 0
+      effect("box", "pulse")
+    }
+    function greet() {
+      const name = value("nickbox").trim()
+      setText("echo", name === "" ? "Please type a name first." : "Hello, " + name + "!")
+    }
+    function startAuto() {
+      if (autoId !== null) return
+      autoId = setInterval(() => { coins += 1 }, 1000)
+      setTimeout(() => { clearInterval(autoId); autoId = null; notify("Auto stopped") }, 5500)
+    }
+    function sumPrices() {
+      console.log("sum =", prices.reduce((a, b) => a + b, 0), "sorted desc =", [...prices].sort((a, b) => b - a))
+    }
+    function stuck() {
+      while (true) {}   // the interpreter must stop this
+    }
+    function oops() {
+      const o = undefined
+      return o.x        // an error: shown in F12 > Console, the page keeps working
+    }
+    console.log("script loaded")
+  </script>
+</head>
+<body style="background:#14181f; color:#e6e6e6">
+  <h1>Script test</h1>
+  <p>Coins: <b>{coins}</b> &nbsp; Clicks: <b>{clicks}</b></p>
+  <div id="box" style="display:flex; gap:8px; padding:8px; background:#26323f; border-radius:8px">
+    <button onclick="addCoin()">+1 coin</button>
+    <button onclick="resetAll()" style="background:#5F6368">Reset</button>
+    <button onclick="startAuto()">Auto +1/s for 5 s</button>
+  </div>
+
+  <h2>Text goes through the filter</h2>
+  <div style="display:flex; gap:8px">
+    <input type="text" id="nickbox" placeholder="Your name" maxlength="20" style="width:200px" onenter="greet()">
+    <button onclick="greet()">Greet</button>
+  </div>
+  <p id="echo">Type a name and press Enter or Greet.</p>
+
+  <h2>Things that must stay safe</h2>
+  <div style="display:flex; gap:8px">
+    <button onclick="sumPrices()">Log a sum (F12 &gt; Console)</button>
+    <button onclick="oops()" style="background:#D93025">Cause an error</button>
+    <button onclick="stuck()" style="background:#D93025">Infinite loop (gets stopped)</button>
+    <button onclick="while(true){}" style="background:#D93025">Loop in the attribute</button>
+  </div>
+  <p>Press the red loop buttons three times: after the third, scripts are switched off for this page.</p>
+</body>
+</html>
