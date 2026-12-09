@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Stage D part 2 test</title>
+<script type="application/json">
+{ "styles": {
+    "warn": { "background": "#FDE7E7", "color": "#B42318", "padding": 8, "radius": 6, "borderWidth": 2, "borderColor": "#B42318" },
+    "big": { "fontSize": 26, "bold": true }
+} }
+</script>
+</head>
+<body>
+<h1>Stage D part 2</h1>
+
+<h2>1. Properties</h2>
+<p id="msg">Original</p>
+<button id="p1">el.text = ...</button>
+<button id="p2">el.style.color / fontSize</button>
+<button id="p3">el.visible = false, then true after 1.5 s</button>
+<input type="text" id="box" placeholder="value property">
+<button id="p4">el.value = ...</button>
+<p id="readout">(readout)</p>
+<button id="p5">read el.text and el.value</button>
+
+<h2>2. Classes and reset</h2>
+<p id="target">Style me</p>
+<button id="c1">addClass warn</button>
+<button id="c2">addClass big</button>
+<button id="c3">removeClass warn</button>
+<button id="c4">resetStyle</button>
+<p id="classes">(has warn / has big)</p>
+
+<h2>3. More things to add</h2>
+<div id="area"></div>
+<button id="a1">Add a link</button>
+<button id="a2">Add an input</button>
+<button id="a3">Add an image (never allowed: not a page asset)</button>
+
+<script>
+$("p1").on("click", () => { $("msg").text = "Set with a property"; });
+$("p2").on("click", () => { $("msg").style.color = "#1A7F37"; $("msg").style.fontSize = 24; });
+$("p3").on("click", () => { $("msg").visible = false; setTimeout(() => { $("msg").visible = true; }, 1500); });
+$("p4").on("click", () => { $("box").value = "typed by script"; });
+$("p5").on("click", () => { $("readout").text = "text=" + $("msg").text + " | value=" + $("box").value; });
+
+function showClasses() { $("classes").text = "has warn: " + $("target").hasClass("warn") + " | has big: " + $("target").hasClass("big"); }
+$("c1").on("click", () => { $("target").addClass("warn"); showClasses(); });
+$("c2").on("click", () => { $("target").addClass("big"); showClasses(); });
+$("c3").on("click", () => { $("target").removeClass("warn"); showClasses(); });
+$("c4").on("click", () => { $("target").resetStyle(); showClasses(); });
+
+$("a1").on("click", () => { $("area").append({ type: "link", text: "Go to the home page", to: "about:home" }); });
+$("a2").on("click", () => {
+  $("area").append({ type: "input", id: "typed", placeholder: "Type here" });
+  setTimeout(() => { const t = $("typed"); if (t) t.on("change", e => { $("readout").text = "typed: " + e.value; }); }, 800);
+});
+$("a3").on("click", () => { $("area").append({ type: "image", asset: 123456 }); });
+</script>
+</body>
+</html>
