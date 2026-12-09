@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>@media test</title>
+<style>
+  body { background: #ffffff; color: #222222; }
+  .row { display: flex; flex-direction: row; gap: 10px; background: #eef3fc; padding: 10px; border-radius: 8px; }
+  .main { background: #dbe7fb; padding: 10px; }
+  .side { background: #fde7e7; padding: 10px; }
+  .tag { color: #1a7f37; }
+  .always { background: #fff4e5; padding: 6px; }
+
+  @media (max-width: 700px) {
+    .row { flex-direction: column; background: #e6f4ea; }
+    .side { display: none; }
+    h1 { font-size: 20px; }
+  }
+  @media (min-width: 701px) and (max-width: 1100px) {
+    .tag { color: #b42318; font-weight: bold; }
+  }
+  @media (min-width: 1101px) {
+    .always { background: #e0f2ff; padding: 16px; }
+  }
+  @media (orientation: landscape) { p { color: red; } }
+</style>
+</head>
+<body>
+<h1>@media test (resize the window with the corner handle)</h1>
+<div class="row">
+  <div class="main"><p>Main column</p></div>
+  <div class="side"><p>Side column (hidden at 700 px wide or less)</p></div>
+</div>
+<p class="tag">Green when wide (over 1100), red and bold from 701 to 1100, green again at 700 or less.</p>
+<p class="always">Bigger and light blue when the window is over 1100 px wide.</p>
+<p>Expected on about:validate: one note that the (orientation: landscape) query is not supported.</p>
+</body>
+</html>
